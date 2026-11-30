@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
   <title>Present Village · Donaciones navideñas</title>
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
   <header>
@@ -93,14 +93,55 @@
         <p id="resumen-donante" class="etiqueta-tipo"></p>
       </div>
       <h2 id="titulo-captura">Datos de tu donación</h2>
-      <p class="ayuda">Pantalla en construcción (ACT-9).</p>
-      <div class="acciones">
-        <button type="button" id="btn-regresar-identificacion" class="boton-secundario">← Regresar</button>
+      <p class="ayuda">Llena los campos y presiona Registrar donación.</p>
+
+      <p id="mensaje-captura" class="mensaje-error" role="alert" hidden>Revisa los campos marcados para registrar tu donación.</p>
+
+      <form id="form-donacion" novalidate>
+        <div id="campos-dinero" class="campo">
+          <label for="monto">Monto a donar (MXN)</label>
+          <input id="monto" type="text" inputmode="decimal" placeholder="Ej. 500" aria-describedby="error-monto">
+          <p id="error-monto" class="error-campo" hidden></p>
+        </div>
+
+        <div id="campos-objeto" hidden>
+          <div class="campo">
+            <label for="descripcion">Descripción del objeto</label>
+            <textarea id="descripcion" rows="3" maxlength="100" placeholder="Ej. juguetes, ropa o alimentos" aria-describedby="error-descripcion"></textarea>
+            <p id="error-descripcion" class="error-campo" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="cantidad">Cantidad</label>
+            <input id="cantidad" type="text" inputmode="numeric" placeholder="Ej. 5" aria-describedby="error-cantidad">
+            <p id="error-cantidad" class="error-campo" hidden></p>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="button" id="btn-regresar-identificacion" class="boton-secundario">← Regresar</button>
+          <button type="submit" id="btn-registrar" class="boton-principal">Registrar donación</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- US3 · Confirmación del registro (ACT-9) -->
+    <section id="confirmacion-donacion" aria-labelledby="titulo-confirmacion" hidden>
+      <div class="confirmacion-encabezado">
+        <span class="icono-ok" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </span>
+        <h2 id="titulo-confirmacion">¡Gracias! Tu donación quedó registrada</h2>
+        <p class="ayuda">Este es el resumen de tu aportación.</p>
+      </div>
+      <dl id="resumen-confirmacion" class="tabla-resumen"></dl>
+      <div class="acciones acciones-centro">
+        <button type="button" id="btn-otra-donacion" class="boton-principal">Hacer otra donación</button>
+        <a href="../index.html" class="boton-secundario boton-enlace">Volver al inicio</a>
       </div>
     </section>
   </main>
 
   <footer>Equipo 8 · Grupo C · Sprint 2 · Present Village</footer>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

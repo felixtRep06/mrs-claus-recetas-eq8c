@@ -7,6 +7,9 @@ const estado = {
   datos: {}              // monto o descripción y cantidad (US3 · ACT-9)
 };
 
+// Donaciones registradas durante la visita (US3 · ACT-9)
+const donaciones = [];
+
 function mostrarSeccion(id) {
   document.querySelectorAll("main > section").forEach((s) => {
     s.hidden = s.id !== id;
@@ -112,6 +115,7 @@ function continuarIdentificacion() {
   }
   document.getElementById("resumen-tipo-captura").textContent = `Tipo: ${NOMBRES_TIPO[estado.tipo]}`;
   document.getElementById("resumen-donante").textContent = `Donante: ${textoDonante()}`;
+  prepararFormulario();
   mostrarSeccion("captura-donacion");
 }
 
@@ -127,3 +131,123 @@ document.getElementById("btn-continuar-identificacion").addEventListener("click"
 document.getElementById("btn-regresar-identificacion").addEventListener("click", () => mostrarSeccion("identificacion-donante"));
 
 // ---------- US3 · Captura de datos y registro (ACT-9) ----------
+const CAMPOS = ["monto", "descripcion", "cantidad"];
+
+function limpiarErrores() {
+  CAMPOS.forEach((id) => {
+    document.getElementById(id).removeAttribute("aria-invalid");
+    document.getElementById(`error-${id}`).hidden = true;
+  });
+  document.getElementById("mensaje-captura").hidden = true;
+}
+
+function prepararFormulario() {
+  const esDinero = estado.tipo === "dinero";
+  document.getElementById("campos-dinero").hidden = !esDinero;
+  document.getElementById("campos-objeto").hidden = esDinero;
+  limpiarErrores();
+}
+
+function marcarError(id, mensaje) {
+  document.getElementById(id).setAttribute("aria-invalid", "true");
+  const error = document.getElementById(`error-${id}`);
+  error.textContent = mensaje;
+  error.hidden = false;
+}
+
+// Devuelve los datos válidos o null si hay errores
+function validarDatos() {
+  limpiarErrores();
+  let valido = true;
+
+  if (estado.tipo === "dinero") {
+    const texto = document.getElementById("monto").value.trim();
+    const monto = Number(texto);
+    if (!texto) {
+      marcarError("monto", "Escribe el monto que vas a donar.");
+      valido = false;
+    } else if (!/^\d+(\.\d{1,2})?$/.test(texto) || monto <= 0) {
+      marcarError("monto", "Escribe un monto mayor a cero, solo con números.");
+      valido = false;
+    }
+    return valido ? { monto } : null;
+  }
+
+  const descripcion = document.getElementById("descripcion").value.trim();
+  const textoCantidad = document.getElementById("cantidad").value.trim();
+  if (!descripcion) {
+    marcarError("descripcion", "Escribe qué vas a donar.");
+    valido = false;
+  }
+  if (!textoCantidad) {
+    marcarError("cantidad", "Escribe cuántos objetos vas a donar.");
+    valido = false;
+  } else if (!/^\d+$/.test(textoCantidad) || Number(textoCantidad) <= 0) {
+    marcarError("cantidad", "Escribe un número entero mayor a cero.");
+    valido = false;
+  }
+  return valido ? { descripcion, cantidad: Number(textoCantidad) } : null;
+}
+
+function formatoFecha(fecha) {
+  return fecha.toLocaleDateString("es-MX", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+function registrarDonacion(evento) {
+  evento.preventDefault();
+  const datos = validarDatos();
+  if (!datos) {
+    document.getElementById("mensaje-captura").hidden = false;
+    const primerError = document.querySelector('#form-donacion [aria-invalid="true"]');
+    if (primerError) primerError.focus();
+    return;
+  }
+  estado.datos = datos;
+  const donacion = {
+    tipo: estado.tipo,
+    donante: textoDonante(),
+    ...datos,
+    fecha: new Date()
+  };
+  donaciones.push(donacion);
+  mostrarConfirmacion(donacion);
+}
+
+function mostrarConfirmacion(d) {
+  const filas = [["Tipo", NOMBRES_TIPO[d.tipo]]];
+  if (d.tipo === "dinero") {
+    filas.push(["Monto", d.monto.toLocaleString("es-MX", { style: "currency", currency: "MXN" })]);
+  } else {
+    filas.push(["Descripción", d.descripcion], ["Cantidad", String(d.cantidad)]);
+  }
+  filas.push(["Donante", d.donante], ["Fecha", formatoFecha(d.fecha)]);
+
+  const lista = document.getElementById("resumen-confirmacion");
+  lista.replaceChildren(...filas.map(([nombre, valor]) => {
+    const fila = document.createElement("div");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = nombre;
+    dd.textContent = valor;     // textContent: el texto del usuario no se interpreta como HTML
+    fila.append(dt, dd);
+    return fila;
+  }));
+  mostrarSeccion("confirmacion-donacion");
+}
+
+function nuevaDonacion() {
+  estado.tipo = null;
+  estado.anonima = null;
+  estado.nombreDonante = "";
+  estado.datos = {};
+  document.getElementById("form-donacion").reset();
+  document.getElementById("nombre-donante").value = "";
+  document.getElementById("campo-nombre").hidden = true;
+  document.querySelectorAll(".opcion-identificacion").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  actualizarTextoIdentificacion();
+  document.getElementById("mensaje-identificacion").hidden = true;
+  cambiarTipo();
+}
+
+document.getElementById("form-donacion").addEventListener("submit", registrarDonacion);
+document.getElementById("btn-otra-donacion").addEventListener("click", nuevaDonacion);
