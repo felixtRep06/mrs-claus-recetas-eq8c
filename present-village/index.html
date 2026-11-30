@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
   <title>Present Village · Donaciones navideñas</title>
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <header>
@@ -52,17 +52,55 @@
       <p class="paso">Paso 2 de 3</p>
       <p id="resumen-tipo" class="etiqueta-tipo"></p>
       <h2 id="titulo-identificacion">¿Cómo quieres que aparezca tu donación?</h2>
-      <p class="ayuda">Pantalla en construcción (ACT-8).</p>
+      <p class="ayuda">Elige si quieres donar de forma anónima o con tu nombre.</p>
+
+      <div class="opciones-tipo" role="group" aria-label="Identificación del donante">
+        <button type="button" class="opcion-tipo opcion-identificacion" data-anonima="true" aria-pressed="false">
+          <span class="icono-tipo" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path><path d="M3 3l18 18"></path></svg>
+          </span>
+          <span class="nombre-tipo">Donar de forma anónima</span>
+          <span class="desc-tipo">Tu aportación aparecerá como "Anónimo".</span>
+        </button>
+        <button type="button" class="opcion-tipo opcion-identificacion" data-anonima="false" aria-pressed="false">
+          <span class="icono-tipo" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path></svg>
+          </span>
+          <span class="nombre-tipo">Donar con mi nombre</span>
+          <span class="desc-tipo">Tu nombre aparecerá en la confirmación de la donación.</span>
+        </button>
+      </div>
+
+      <div id="campo-nombre" class="campo" hidden>
+        <label for="nombre-donante">Nombre del donante</label>
+        <input id="nombre-donante" type="text" maxlength="60" placeholder="Escribe tu nombre" autocomplete="name">
+      </div>
+
+      <p id="identificacion-elegida" class="seleccion" aria-live="polite">Aún no eliges cómo aparecerá tu donación.</p>
+      <p id="mensaje-identificacion" class="mensaje-error" role="alert" hidden></p>
+
       <div class="acciones">
         <button type="button" id="btn-regresar-tipo" class="boton-secundario">← Regresar</button>
+        <button type="button" id="btn-continuar-identificacion" class="boton-principal">Continuar</button>
       </div>
     </section>
 
     <!-- US3 · Captura de datos y registro (ACT-3 análisis · ACT-6 diseño · ACT-9 construcción y pruebas) -->
-    <section id="captura-donacion" hidden></section>
+    <section id="captura-donacion" aria-labelledby="titulo-captura" hidden>
+      <p class="paso">Paso 3 de 3</p>
+      <div class="resumen">
+        <p id="resumen-tipo-captura" class="etiqueta-tipo"></p>
+        <p id="resumen-donante" class="etiqueta-tipo"></p>
+      </div>
+      <h2 id="titulo-captura">Datos de tu donación</h2>
+      <p class="ayuda">Pantalla en construcción (ACT-9).</p>
+      <div class="acciones">
+        <button type="button" id="btn-regresar-identificacion" class="boton-secundario">← Regresar</button>
+      </div>
+    </section>
   </main>
 
   <footer>Equipo 8 · Grupo C · Sprint 2 · Present Village</footer>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
