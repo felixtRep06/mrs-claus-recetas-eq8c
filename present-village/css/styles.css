@@ -52,3 +52,120 @@ footer {
   color: #666;
   padding: 1rem;
 }
+
+/* ---------- US1 · Selección del tipo de donación (ACT-7) ---------- */
+.paso {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--verde);
+  text-transform: uppercase;
+}
+
+.opciones-tipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.opcion-tipo {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 18px;
+  border: 2px solid #cfe3d7;
+  background: #fff;
+  color: var(--texto);
+  position: relative;
+}
+
+.opcion-tipo:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+
+.icono-tipo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #f1f7f3;
+  color: var(--verde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nombre-tipo { font-size: 1.5rem; font-weight: 700; }
+.desc-tipo { color: #4b5a52; line-height: 1.45; }
+
+.opcion-tipo[aria-pressed="true"] {
+  border: 3px solid var(--verde);
+  background: #e8f3ec;
+}
+
+.opcion-tipo[aria-pressed="true"] .icono-tipo {
+  background: var(--verde);
+  color: #fff;
+}
+
+.opcion-tipo[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seleccion { margin: 20px 0 0; font-size: 1.05rem; }
+
+.mensaje-error {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fdecea;
+  border: 1px solid #f3b8b3;
+  color: #8c1d18;
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.boton-principal,
+.boton-secundario {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.boton-principal { border: none; background: var(--rojo); color: #fff; }
+.boton-secundario { border: 2px solid var(--verde); background: #fff; color: var(--verde); }
+
+.etiqueta-tipo {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e8f3ec;
+  color: var(--verde);
+  font-weight: 700;
+  font-size: .9rem;
+}

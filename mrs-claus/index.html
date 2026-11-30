@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Mrs. Claus · Recetas navideñas</title>
+  <link rel="stylesheet" href="css/styles.css?v=7">
+</head>
+<body>
+  <header>
+    <nav class="navegacion"><a href="../index.html">← Inicio</a></nav>
+    <h1>Mrs. Claus</h1>
+    <p>Recetas navideñas para cada ocasión</p>
+  </header>
+
+  <main>
+    <!-- US1 · Seleccionar el tiempo de comida (ACT-4 diseño · ACT-7 construcción y pruebas) -->
+    <section id="seleccion-tiempo" aria-labelledby="titulo-tiempo">
+      <h2 id="titulo-tiempo">¿Para qué ocasión quieres cocinar?</h2>
+      <p class="ayuda">Elige un tiempo de comida y confirma para ver sus recetas.</p>
+
+      <div class="opciones-tiempo" role="group" aria-label="Tiempos de comida">
+        <button type="button" class="opcion-tiempo" data-tiempo="desayuno" aria-pressed="false">Desayuno</button>
+        <button type="button" class="opcion-tiempo" data-tiempo="comida" aria-pressed="false">Comida</button>
+        <button type="button" class="opcion-tiempo" data-tiempo="cena" aria-pressed="false">Cena</button>
+        <button type="button" class="opcion-tiempo" data-tiempo="postre" aria-pressed="false">Postre</button>
+      </div>
+
+      <p id="tiempo-seleccionado" class="seleccion" aria-live="polite">Aún no eliges un tiempo de comida.</p>
+      <p id="mensaje-tiempo" class="mensaje-error" role="alert" hidden>Elige un tiempo de comida para continuar.</p>
+
+      <div class="acciones">
+        <button type="button" id="btn-confirmar" class="boton-principal">Confirmar</button>
+        <button type="button" id="btn-cambiar" class="boton-secundario">Cambiar selección</button>
+      </div>
+    </section>
+
+    <!-- US2 · Listado y detalle de receta (ACT-5 diseño · ACT-8 construcción y pruebas) -->
+    <section id="listado-recetas" hidden>
+      <div class="encabezado-listado">
+        <h2 id="titulo-listado">Recetas</h2>
+        <button type="button" id="btn-cambiar-listado" class="boton-secundario">Cambiar tiempo de comida</button>
+      </div>
+      <p id="sin-recetas" class="mensaje-vacio" hidden></p>
+      <ul id="lista-recetas" class="lista-recetas"></ul>
+    </section>
+    <section id="detalle-receta" hidden>
+      <button type="button" id="btn-regresar-listado" class="boton-secundario boton-regresar">← Regresar a las recetas</button>
+
+      <div id="contenido-detalle" class="detalle">
+        <img id="detalle-imagen" class="detalle-imagen" src="" alt="">
+        <div class="detalle-info">
+          <span id="detalle-tiempo" class="chip-tiempo"></span>
+          <h2 id="detalle-nombre"></h2>
+          <div class="detalle-datos">
+            <span id="detalle-pasos" class="dato"></span>
+            <span id="detalle-video" class="dato"></span>
+          </div>
+          <!-- ACT-9 agrega aquí las opciones «Ver video» y «Leer receta» (US3) -->
+          <div id="opciones-receta" class="opciones-receta" role="group" aria-label="Cómo quieres ver la receta">
+            <button type="button" id="btn-detalle-video" class="boton-principal">Ver video</button>
+            <button type="button" id="btn-detalle-texto" class="boton-secundario">Leer receta</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="error-detalle" class="error-detalle" role="alert" hidden>
+        <h2>No pudimos cargar esta receta</h2>
+        <p>Ocurrió un problema al abrir el detalle. Vuelve al listado e intenta abrirla de nuevo.</p>
+        <button type="button" id="btn-volver-error" class="boton-principal">Volver al listado</button>
+      </div>
+    </section>
+
+    <!-- US3 · Ver la receta en video o por escrito (ACT-6 diseño · ACT-9 construcción y pruebas) -->
+    <section id="vista-receta" hidden>
+      <button type="button" id="btn-regresar-detalle" class="boton-secundario boton-regresar">← Regresar al detalle</button>
+
+      <div class="vista-encabezado">
+        <img id="vista-imagen" class="vista-imagen" src="" alt="">
+        <div class="vista-titulo">
+          <span id="vista-tiempo" class="chip-tiempo"></span>
+          <h2 id="vista-nombre"></h2>
+        </div>
+        <div class="selector-modo" role="group" aria-label="Modalidad de la receta">
+          <button type="button" id="modo-video" class="boton-modo" aria-pressed="false">Ver video</button>
+          <button type="button" id="modo-texto" class="boton-modo" aria-pressed="false">Leer receta</button>
+        </div>
+      </div>
+
+      <div id="panel-video" hidden>
+        <div class="reproductor">
+          <iframe id="video-receta" title="Video de la receta" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div id="panel-texto" hidden>
+        <h3>Instrucciones de preparación</h3>
+        <ol id="pasos-receta" class="pasos"></ol>
+      </div>
+
+      <div id="aviso-modo" class="aviso-modo" role="alert" hidden>
+        <h3 id="aviso-titulo"></h3>
+        <p id="aviso-texto"></p>
+        <button type="button" id="aviso-boton" class="boton-principal"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Equipo 8C · Fundamentos de Ingeniería de Software · ITC Celaya</p>
+  </footer>
+
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>

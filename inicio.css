@@ -1,0 +1,140 @@
+/* Página principal · Navidad en Macy's */
+:root {
+  --rojo: #b3261e;
+  --rojo-oscuro: #8c1d18;
+  --verde: #1f6f4a;
+  --dorado: #e0a526;
+  --crema: #fbf7f1;
+  --texto: #2b2b2b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+}
+
+.portada {
+  position: relative;
+  overflow: hidden;
+  background: var(--rojo);
+  color: #fff;
+  text-align: center;
+  padding: 3.5rem 1rem 3rem;
+  border-bottom: 6px solid var(--verde);
+}
+
+/* Nieve sencilla con puntos de CSS */
+.nieve {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.85) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.5px);
+  background-size: 60px 60px, 34px 34px;
+  background-position: 0 0, 17px 22px;
+  pointer-events: none;
+}
+
+.temporada {
+  position: relative;
+  margin: 0 0 .5rem;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffe7a8;
+}
+
+.portada h1 {
+  position: relative;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.portada h1::before,
+.portada h1::after {
+  content: "✦";
+  color: var(--dorado);
+  font-size: .5em;
+  vertical-align: middle;
+  margin: 0 .6em;
+}
+
+.subtitulo {
+  position: relative;
+  margin: .75rem 0 0;
+  font-size: 1.1rem;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+main h2 {
+  text-align: center;
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+}
+
+.modulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px solid #ead9c6;
+  color: var(--texto);
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.modulo:hover,
+.modulo:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+}
+
+.modulo:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+
+.modulo .icono {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.modulo-claus { border-color: #f0c9c5; }
+.modulo-claus .icono { background: var(--rojo); }
+.modulo-claus .accion { color: var(--rojo-oscuro); }
+
+.modulo-village { border-color: #cfe3d7; }
+.modulo-village .icono { background: var(--verde); }
+.modulo-village .accion { color: var(--verde); }
+
+.modulo .nombre { font-size: 1.6rem; font-weight: 700; }
+.modulo .descripcion { color: #555; line-height: 1.45; }
+.modulo .accion { margin-top: 6px; font-weight: 700; }
+
+footer {
+  text-align: center;
+  font-size: .85rem;
+  color: #666;
+  padding: 1rem;
+}
