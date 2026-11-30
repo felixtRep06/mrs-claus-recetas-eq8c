@@ -17,12 +17,14 @@ ACT-01 (configuración del proyecto y catálogo de recetas) es la base de las tr
 ## Estructura
 
 ```
-index.html          Página del módulo
-css/styles.css      Estilos
-js/app.js           Lógica (una sección por historia)
-data/recetas.json   Catálogo de recetas (ACT-01)
-img/recetas/        Imágenes de las recetas
-docs/evidencias/    Mockups y capturas de pruebas
+index.html                    Página principal: elegir Mrs. Claus o Present Village
+inicio.css                    Estilos de la página principal
+mrs-claus/index.html          Página del módulo de recetas
+mrs-claus/css/styles.css      Estilos
+mrs-claus/js/app.js           Lógica (una sección por historia)
+mrs-claus/data/recetas.json   Catálogo de recetas (ACT-01)
+mrs-claus/img/recetas/        Imágenes de las recetas
+docs/evidencias/              Mockups y capturas de pruebas del Sprint 1
 ```
 
 ### Formato de cada receta en `data/recetas.json`
@@ -54,7 +56,7 @@ Abrir `index.html` con la extensión Live Server de VS Code (el catálogo se car
 
 ## Sprint 2 · Present Village (donaciones)
 
-El módulo de donaciones vive en la carpeta `present-village/` y se abre desde el enlace del encabezado de Mrs. Claus.
+El módulo de donaciones vive en la carpeta `present-village/`. Desde la página principal (`index.html`) el usuario elige entrar a Mrs. Claus o a Present Village, y cada módulo tiene un enlace para volver al inicio (ACT-7).
 
 | Historia | Qué hace | Actividades |
 |---|---|---|

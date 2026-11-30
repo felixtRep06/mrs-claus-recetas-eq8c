@@ -25,7 +25,7 @@ header {
 header h1 { margin: 0; }
 
 header { position: relative; }
-.navegacion { position: absolute; right: 1rem; top: 1rem; }
+.navegacion { position: absolute; left: 1rem; top: 1rem; }
 .navegacion a { color: #fff; font-size: .9rem; }
 
 main {
